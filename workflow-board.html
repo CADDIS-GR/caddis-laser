@@ -631,6 +631,84 @@
   .lg-padhint{text-align:center;font-size:12px;color:var(--ink-faint);padding:0 16px 12px}
   @media(max-width:620px){ .lg-body{grid-template-columns:1fr} }
 
+  /* ── 출고 기록 배지·버튼 · 출고 이력 대장 ── */
+  .ship-box{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}
+  .ship-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;line-height:1.45;
+    padding:3px 9px;border-radius:var(--r-full);background:var(--st-ship-bg);color:var(--st-ship);
+    border:1px solid rgba(255,85,48,.28);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .ship-b .part{color:var(--p2);font-weight:700}
+  .ship-box>.n{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-faint)}
+  .ship-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:var(--sans);
+    font-size:12px;font-weight:700;padding:6px 12px;min-height:32px;border-radius:var(--r-full);cursor:pointer;
+    background:var(--panel-2);color:var(--ink-soft);border:1px solid var(--line-soft);transition:.13s;white-space:nowrap}
+  .ship-btn:hover{border-color:var(--st-ship);color:var(--st-ship)}
+  .ship-btn.prom{background:var(--st-ship-bg);color:var(--st-ship);border-color:rgba(255,85,48,.45)}
+  .ship-btn.prom:hover{filter:brightness(1.1)}
+  .ship-rchip{font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 14px;min-height:38px;
+    border-radius:var(--r-full);border:1px solid var(--line-soft);background:var(--panel-2);color:var(--ink-soft);
+    cursor:pointer;transition:.13s;white-space:nowrap}
+  .ship-rchip:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .ship-rchip.on{border-color:var(--accent);background:var(--brand-blue-200);color:var(--ink)}
+  .ship-pick{flex:1;font-size:13px;font-weight:700;padding:10px 6px;min-height:44px;border-radius:var(--r-full);
+    border:1px solid var(--line-soft);background:var(--panel-2);color:var(--ink-soft);cursor:pointer;transition:.15s;
+    text-align:center;display:flex;align-items:center;justify-content:center;user-select:none}
+  .ship-pick:hover:not(.sel){border-color:var(--ink-soft);color:var(--ink)}
+  .ship-pick.sel{border-color:var(--accent);background:var(--brand-blue-200);color:var(--ink)}
+  .ship-pick.sel[data-d="1공장"]{border-color:var(--f1);color:var(--f1);background:var(--f1-bg)}
+  .ship-pick.sel[data-d="5공장"]{border-color:var(--f5);color:var(--f5);background:var(--f5-bg)}
+  .ship-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .ship-chips:empty{display:none}
+  .ship-target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:var(--panel-2);
+    border:1px solid var(--line-soft);border-radius:var(--r-lg);font-size:14px;font-weight:600}
+  .ship-target .st, .ship-target .dest-b{margin:0}
+  .ship-target .job{min-width:0;word-break:keep-all}
+  .ship-modal .modal-body{gap:var(--sp-sm)}
+  .ship-hist-empty{font-size:12.5px;color:var(--ink-faint);padding:8px 2px}
+  #shipHistList{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .ship-hrow{display:grid;grid-template-columns:auto auto minmax(60px,1fr) minmax(0,1.4fr) auto;gap:8px;align-items:center;
+    padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);font-size:12.5px}
+  .ship-hrow .dest-b{margin:0}
+  .ship-hrow .ship-by{font-size:13px}
+  .ship-del{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--brand-coral);background:none;
+    border:1px solid transparent;border-radius:var(--r-full);padding:5px 10px;cursor:pointer;white-space:nowrap}
+  .ship-del:hover{border-color:var(--brand-coral);background:var(--st-ship-bg)}
+  .ship-view-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:var(--sp-md)}
+  .ship-view-head .hint{font-size:12px;color:var(--ink-faint);margin-left:6px}
+  .ship-day{margin-bottom:var(--sp-md)}
+  .ship-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;
+    font-size:13.5px;font-weight:700;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .ship-day-head .cnt{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-faint)}
+  .ship-row{display:grid;grid-template-columns:62px auto minmax(70px,120px) minmax(90px,1.1fr) minmax(160px,2fr) auto;
+    gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .1s}
+  .ship-row:hover{background:var(--panel-2)}
+  .ship-row:last-child{border-bottom:none}
+  .ship-row .dest-b{margin:0}
+  .ship-row .ship-btn{min-height:38px;padding:8px 14px;font-size:13px}
+  .ship-time{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+  .ship-by{font-size:14px;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ship-item{font-size:12.5px;color:var(--ink-soft);min-width:0;word-break:keep-all;overflow:hidden}
+  .ship-item .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:var(--r-full);margin-right:5px;vertical-align:1px}
+  .ship-item .tag.full{background:var(--st-done-bg);color:var(--st-done)}
+  .ship-item .tag.part{background:rgba(250,204,21,.14);color:var(--p2)}
+  .ship-job{display:flex;align-items:center;gap:8px;min-width:0}
+  .ship-job .t{font-size:13.5px;font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ship-job .sn{width:24px;height:24px;font-size:11.5px;flex-shrink:0}
+  @media(max-width:900px){
+    .ship-row{grid-template-columns:auto 1fr auto;row-gap:6px}
+    .ship-row .ship-time{grid-column:1;grid-row:1}
+    .ship-row .dest-b{grid-column:2;grid-row:1;justify-self:start}
+    .ship-row .ship-btn{grid-column:3;grid-row:1}
+    .ship-row .ship-by{grid-column:1/-1;grid-row:2;white-space:normal}
+    .ship-row .ship-item{grid-column:1/-1;grid-row:3}
+    .ship-row .ship-job{grid-column:1/-1;grid-row:4}
+    .ship-hrow{grid-template-columns:auto auto 1fr auto;row-gap:5px}
+    .ship-hrow .ship-time{grid-column:1;grid-row:1}
+    .ship-hrow .dest-b{grid-column:2;grid-row:1}
+    .ship-hrow .ship-by{grid-column:3;grid-row:1}
+    .ship-hrow .ship-del{grid-column:4;grid-row:1}
+    .ship-hrow .ship-item{grid-column:1/-1;grid-row:2}
+  }
+
   /* ── responsive ── */
   /* 패드 가로·노트북 (≤1199px) — 사용자재는 건명 아래로, 표는 화면 폭에 맞춤 */
   @media(max-width:1199px){
@@ -743,6 +821,7 @@
         <button class="view-tab active" data-v="table">표</button>
         <button class="view-tab" data-v="board">보드</button>
         <button class="view-tab" data-v="calendar">달력</button>
+        <button class="view-tab" data-v="shipments">📦 출고 이력</button>
       </div>
       <div class="views" id="sorts">
         <button class="view-tab active" data-sort="new">최신순</button>
@@ -836,10 +915,68 @@
       </div>
     </div>
     <div class="modal-foot">
-      <button class="del" id="delBtn" style="visibility:hidden">삭제</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="del" id="delBtn" style="visibility:hidden">삭제</button>
+        <button class="btn btn-ghost btn-sm" id="editShipBtn" style="display:none">📦 출고 기록</button>
+      </div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-ghost" id="cancelBtn">취소</button>
         <button class="btn btn-primary" id="saveBtn">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 출고 기록 모달 (보기 모드에서도 바로 기록 가능 · 삭제는 관리자 모드에서만) -->
+<div class="overlay" id="shipOverlay">
+  <div class="modal ship-modal">
+    <div class="modal-head">
+      <h3 id="shipTitle">📦 출고 기록</h3>
+      <button class="x" id="shipCloseX">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="ship-target" id="shipTarget"></div>
+      <div class="field">
+        <label>어디서 (착지)</label>
+        <div class="stagebar" id="shipDestBar">
+          <div class="ship-pick" data-d="1공장">1공장</div>
+          <div class="ship-pick" data-d="5공장">5공장</div>
+          <div class="ship-pick" data-d="__custom">직접입력</div>
+        </div>
+        <input id="shipDestCustom" placeholder="예: 2공장, 거래처명" style="display:none;margin-top:6px">
+      </div>
+      <div class="field">
+        <label>누가 (수령자)</label>
+        <div class="ship-chips" id="shipRecent"></div>
+        <input id="shipBy" placeholder="수령자 이름">
+      </div>
+      <div class="field">
+        <label>무엇을</label>
+        <div class="stagebar" id="shipQtyBar">
+          <div class="ship-pick sel" data-q="full">전량</div>
+          <div class="ship-pick" data-q="partial">일부</div>
+        </div>
+        <input id="shipMemo" placeholder="예: 6T 5매, 래치 제외" style="display:none;margin-top:6px">
+      </div>
+      <div class="field">
+        <label>언제</label>
+        <input id="shipWhen" placeholder="YYYY-MM-DD HH:MM">
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600">
+          <input type="checkbox" id="shipStageChk" checked style="width:20px;height:20px;accent-color:var(--accent)"> 단계도 '출고'로 변경
+        </label>
+      </div>
+      <div class="field">
+        <label>이 건의 출고 이력</label>
+        <div id="shipHistList"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span></span>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" id="shipCancelBtn">취소</button>
+        <button class="btn btn-primary" id="shipSaveBtn">출고 기록 저장</button>
       </div>
     </div>
   </div>
@@ -1044,8 +1181,8 @@ function saveNotice(){
 /* 공지의 동그라미 → 해당 건으로 이동 + 잠깐 강조 */
 function jumpTo(id){
   const sel = `[data-id="${id}"]`;
-  if(view==='calendar' || !area.querySelector(sel)){
-    if(view==='calendar'){ view='table'; $('#views').querySelectorAll('.view-tab').forEach(x=>x.classList.toggle('active',x.dataset.v==='table')); }
+  if(view==='calendar' || view==='shipments' || !area.querySelector(sel)){
+    if(view==='calendar' || view==='shipments'){ view='table'; $('#views').querySelectorAll('.view-tab').forEach(x=>x.classList.toggle('active',x.dataset.v==='table')); }
     filter='all'; query=''; matFilter='all'; $('#search').value='';
     document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
     const t = DATA.find(x=>String(x.id)===String(id));
@@ -1097,9 +1234,31 @@ const LOGI = [
 ];
 const LOGI_KEYS = [['cut','가공품'],['bend','절곡품'],['tap','반조립품'],['weld','용접품'],['latchP','래치도금'],['latch','래치']];
 const LOGI_L2K = Object.fromEntries(LOGI_KEYS.map(([k,n])=>[n,k]));
+/* ── 출고 이력 — 작업내용 칸 '── 출고 ── 시각 | 착지 | 수령자 | 전량/일부: 메모 ;; …' 한 줄로 저장 ──
+   한 건에 여러 번 출고할 수 있어 ' ;; ' 로 기록을 잇는다. 값 안의 | ; 줄바꿈은 전각/공백으로 정리한다. */
+const SHIP_RE = /^── 출고 ── ([^\n]*)\r?\n?/;
+function shipSanitize(s){ return String(s??'').replace(/[\r\n]+/g,' ').replace(/\|/g,'｜').replace(/;/g,'；').replace(/\s+/g,' ').trim(); }
+function shipParseLine(line){
+  return String(line||'').split(/\s*;;\s*/).map(s=>s.trim()).filter(Boolean).map(rec=>{
+    const p = rec.split('|').map(x=>x.trim());
+    const un = x=>x.replace(/｜/g,'|').replace(/；/g,';');
+    const t = un(p[0]||'').trim(), dest = un(p[1]||'').trim(), by = un(p[2]||'').trim();
+    const qraw = un(p.slice(3).join(' | ')).trim();
+    let qty='full', memo='';
+    if(/^일부/.test(qraw)){ qty='partial'; memo = qraw.replace(/^일부\s*[:·\-]?\s*/,'').trim(); }
+    else if(qraw && qraw!=='전량'){ memo = qraw; }
+    return {t, dest, by, qty, memo};
+  }).filter(x=>x.t || x.dest || x.by);
+}
+function shipFormatLine(list){
+  return (list||[]).map(x=>{
+    const item = x.qty==='partial' ? ('일부' + (x.memo ? ': ' + shipSanitize(x.memo) : '')) : '전량';
+    return [shipSanitize(x.t), shipSanitize(x.dest), shipSanitize(x.by), item].join(' | ');
+  }).join(' ;; ');
+}
 function metaOf(w){
-  w = String(w||''); let prio=0, hist={}, dest='', lg={}, m;
-  for(let k=0;k<5;k++){
+  w = String(w||''); let prio=0, hist={}, dest='', lg={}, ship=[], m;
+  for(let k=0;k<8;k++){
     if((m=w.match(PRIO_RE))){ prio=+m[1]; w=w.slice(m[0].length); continue; }
     if((m=w.match(HIST_RE))){
       m[1].replace(/(대기|진행|완료|출고|납품|보류) (\d{4}-\d{2}-\d{2} \d{2}:\d{2})/g,(a,l,t)=>{ hist[LBL2S[l]]=t; return a; });
@@ -1110,26 +1269,71 @@ function metaOf(w){
       m[1].replace(/(래치도금|가공품|절곡품|반조립품|용접품|래치) (\d{4}-\d{2}-\d{2} \d{2}:\d{2})/g,(a,l,t)=>{ lg[LOGI_L2K[l]]=t; return a; });
       w=w.slice(m[0].length); continue;
     }
+    if((m=w.match(SHIP_RE))){ ship = shipParseLine(m[1]); w=w.slice(m[0].length); continue; }
     break;
   }
-  return {prio, hist, dest, lg, rest:w};
+  return {prio, hist, dest, lg, ship, rest:w};
 }
 function prioOf(r){ return metaOf(r.work).prio; }
 function histOf(r){ return metaOf(r.work).hist; }
 function destOf(r){ return metaOf(r.work).dest; }
 function logiOf(r){ return metaOf(r.work).lg; }
+function shipmentsOf(r){ return metaOf(r.work).ship; }
 function nowStamp(){ const n=new Date(); return `${n.getFullYear()}-${pad2(n.getMonth()+1)}-${pad2(n.getDate())} ${pad2(n.getHours())}:${pad2(n.getMinutes())}`; }
 function buildWork(prio, hist, rest, ex){
   ex = ex||{};
   const hs = STAGE_ORDER.filter(k=>hist[k]).map(k=>`${STAGES[k].label} ${hist[k]}`).join(' · ');
   const lg = ex.lg||{};
   const ls = LOGI_KEYS.filter(([k])=>lg[k]).map(([k,n])=>`${n} ${lg[k]}`).join(' · ');
+  const shs = shipFormatLine(ex.ship||[]);
   return (prio?`── 우선순위 ${prio} ──\n`:'') + (hs?`── 이력 ── ${hs}\n`:'')
-    + (ex.dest?`── 착지 ── ${ex.dest}\n`:'') + (ls?`── 물류 ── ${ls}\n`:'') + (rest||'');
+    + (ex.dest?`── 착지 ── ${ex.dest}\n`:'') + (ls?`── 물류 ── ${ls}\n`:'') + (shs?`── 출고 ── ${shs}\n`:'')
+    + (rest||'');
 }
 function stampWork(work, stage){
   const m = metaOf(work); m.hist[stage] = nowStamp();
   return buildWork(m.prio, m.hist, m.rest, m).replace(/\n$/,'');
+}
+/* ── 출고 이력 표시 도우미 ── */
+function shipTs(t){ const d = parseStamp(t); return d ? d.getTime() : 0; }
+function shipBox(r){
+  const list = shipmentsOf(r);
+  const prom = (r.stage==='done' || r.stage==='ship') ? ' prom' : '';
+  const btn = `<button type="button" class="ship-btn${prom}" data-ship="${esc(String(r.id))}" title="출고 기록 남기기">📦 출고</button>`;
+  if(!list.length) return `<div class="ship-box">${btn}</div>`;
+  const sorted = list.slice().sort((a,b)=>shipTs(b.t)-shipTs(a.t));
+  const s = sorted[0];
+  const more = sorted.length > 1 ? `<span class="n">외 ${sorted.length-1}건</span>` : '';
+  const part = s.qty==='partial' ? ' · <span class="part">일부</span>' : '';
+  const tip = `${s.t}${s.memo ? ' · ' + s.memo : ''}`;
+  return `<div class="ship-box"><span class="ship-b" title="${esc(tip)}">📦 ${esc(s.dest||'—')} · ${esc(s.by||'—')} (${esc(shortStamp(s.t))})${part}</span>${more}${btn}</div>`;
+}
+function wireShipBtns(){
+  area.querySelectorAll('[data-ship]').forEach(el=>el.onclick=e=>{
+    e.stopPropagation();
+    openShipModal(el.dataset.ship);
+  });
+}
+const SHIP_RECENT_KEY = 'wf-ship-recent';
+function getRecentReceivers(){
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem(SHIP_RECENT_KEY)||'[]'); }catch(e){}
+  if(!Array.isArray(local)) local = [];
+  const out = [];
+  const add = n=>{ n = String(n||'').trim(); if(n && !out.includes(n)) out.push(n); };
+  local.forEach(add);
+  const all = [];
+  DATA.forEach(r=>shipmentsOf(r).forEach(s=>{ if(s.by) all.push(s); }));
+  all.sort((a,b)=>shipTs(b.t)-shipTs(a.t)).forEach(s=>add(s.by));
+  return out.slice(0,8);
+}
+function pushRecentReceiver(name){
+  name = String(name||'').trim(); if(!name) return;
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem(SHIP_RECENT_KEY)||'[]'); }catch(e){}
+  if(!Array.isArray(local)) local = [];
+  local = [name, ...local.filter(x=>x!==name)].slice(0,8);
+  try{ localStorage.setItem(SHIP_RECENT_KEY, JSON.stringify(local)); }catch(e){}
 }
 function shortStamp(t){ return t ? t.slice(5).replace('-','/') : ''; }   // '10/08 09:12'
 function histLine(r){
@@ -1614,6 +1818,7 @@ function toggleDoc(rid, i){
 }
 function wireDocChips(){
   wireWork();
+  wireShipBtns();
   area.querySelectorAll('.dk').forEach(el=>el.onclick=e=>{
     e.stopPropagation();
     if(el.disabled) return;
@@ -1674,7 +1879,7 @@ function renderTable(rows){
       <tr data-id="${r.id}" data-s="${r.stage}">
         <td class="cust"><div class="jl">${snChip(r)}<div class="jl-t">${jobHtml(r.job)}<div class="cust-sub">${matChips(r)}</div></div></div></td>
         <td class="due"><span class="d0">${shortDate(r.start)}</span></td>
-        <td class="c-st">${stPick(r)}${histLine(r)}${progBadge(r)}${destChip(r)}</td>
+        <td class="c-st">${stPick(r)}${histLine(r)}${progBadge(r)}${destChip(r)}${shipBox(r)}</td>
         <td class="c-docs${(r.docs||[]).length?'':' none'}"><div class="docs">${docChips(r)}</div></td>
         <td class="c-mat">${matChips(r,true)}</td>
         <td class="wk">${workCell(r)}</td>
@@ -1695,6 +1900,7 @@ function renderBoard(rows){
         <div class="card" data-id="${r.id}" data-s="${r.stage}">
           <div class="c-top"><span class="c-cust jl">${snChip(r)}<span class="jl-t">${jobHtml(r.job)}</span></span><span class="c-due" title="접수일">${shortDate(r.start)}</span></div>
           <div style="margin-top:6px">${stPick(r)}${histLine(r)}${destChip(r)}</div>
+          ${shipBox(r)}
           ${progBadge(r)}
           <div class="c-mat-row">${matChips(r)}</div>
           ${splitWork(r.work).text||splitWork(r.work).atts.length?`<div class="c-work">${workCell(r)}</div>`:''}
@@ -2015,10 +2221,95 @@ function openDrawing(rid, i){
 }
 function closeDrawing(){ const v=document.getElementById('lgViewer'); if(v) v.remove(); }
 
+/* ── 출고 이력 대장 뷰 — 전체 DATA(보관함 포함)의 '── 출고 ──' 기록을 최신순으로 펼침 ── */
+let shipDestFilter = 'all';
+function shipRecordsAll(){
+  const out = [];
+  DATA.forEach(r=>{
+    shipmentsOf(r).forEach((s,i)=>out.push({r, s, idx:i}));
+  });
+  return out;
+}
+function shipMatchesQuery(rec, q){
+  q = String(q||'').toLowerCase().trim();
+  if(!q) return true;
+  const {r, s} = rec;
+  const num = q.match(/^#?(\d+)$/);
+  const hay = [r.job||'', jobText(r.job), s.dest, s.by, s.memo, s.t, s.qty==='partial'?'일부':'전량'].join(' ').toLowerCase();
+  if(hay.includes(q)) return true;
+  if(num && SERIAL[String(r.id)]===+num[1]) return true;
+  return false;
+}
+function shipDayLabel(day){
+  const d = new Date(day+'T00:00:00');
+  if(isNaN(d.getTime())) return (day && !day.startsWith('____')) ? day : '날짜 없음';
+  const today = ymd(new Date());
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const tag = day===today ? ' · 오늘' : day===ymd(y) ? ' · 어제' : '';
+  return `${d.getMonth()+1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})${tag}`;
+}
+function renderShipments(){
+  const all = shipRecordsAll().filter(x=>shipMatchesQuery(x, query));
+  const dests = [];
+  all.forEach(({s})=>{ if(s.dest && !dests.includes(s.dest)) dests.push(s.dest); });
+  const orderedDests = ['1공장','5공장', ...dests.filter(d=>d!=='1공장' && d!=='5공장')];
+  if(shipDestFilter!=='all' && !orderedDests.includes(shipDestFilter)) shipDestFilter='all';
+  const cnt = d => d==='all' ? all.length : all.filter(x=>x.s.dest===d).length;
+  const list = all.filter(x=>shipDestFilter==='all' || x.s.dest===shipDestFilter)
+    .sort((a,b)=> (shipTs(b.s.t)-shipTs(a.s.t)) || String(b.r.id).localeCompare(String(a.r.id)));
+
+  const head = `<div class="ship-view-head">
+      ${['all', ...orderedDests]
+        .filter(d=> d==='all' || d==='1공장' || d==='5공장' || cnt(d)>0)
+        .map(d=>`<span class="chip${shipDestFilter===d?' on':''}" data-sf="${esc(d)}">${d==='all'?'전체':esc(d)}<span class="n">${cnt(d)}</span></span>`).join('')}
+      <span class="hint">최신 출고 순 · 행을 누르면 건을 열거나 추가 출고를 기록합니다</span>
+    </div>`;
+
+  if(!list.length){
+    area.innerHTML = head + `<div class="panel"><div class="empty">${all.length ? '조건에 맞는 출고 기록이 없습니다.' : '아직 기록된 출고 이력이 없습니다. 표·보드에서 📦 출고 버튼으로 남겨 보세요.'}</div></div>`;
+  } else {
+    const groups = [], gmap = {};
+    list.forEach(x=>{
+      const day = String(x.s.t||'').slice(0,10) || '____-__-__';
+      if(!gmap[day]){ gmap[day] = {day, items:[]}; groups.push(gmap[day]); }
+      gmap[day].items.push(x);
+    });
+    area.innerHTML = head + groups.map(g=>`<div class="panel ship-day">
+        <div class="ship-day-head"><span>${esc(shipDayLabel(g.day))}</span><span class="cnt">${g.items.length}건</span></div>
+        ${g.items.map(({r,s,idx})=>{
+          const hm = String(s.t||'').slice(11,16) || '—';
+          const itemHtml = s.qty==='partial'
+            ? `<span class="tag part">일부</span>${esc(s.memo||'')}`
+            : `<span class="tag full">전량</span>`;
+          return `<div class="ship-row" data-id="${esc(String(r.id))}" data-shiprec="${idx}">
+            <span class="ship-time" title="${esc(s.t)}">${esc(hm)}</span>
+            <span class="dest-b" data-d="${esc(s.dest||'')}">${esc(s.dest||'—')}</span>
+            <span class="ship-by">${esc(s.by||'—')}</span>
+            <span class="ship-item">${itemHtml}</span>
+            <span class="ship-job">${snChip(r)}<span class="t">${jobHtml(r.job)}</span></span>
+            <button type="button" class="ship-btn prom" data-ship="${esc(String(r.id))}">📦 추가 출고</button>
+          </div>`;
+        }).join('')}
+      </div>`).join('');
+  }
+  area.querySelectorAll('[data-sf]').forEach(c=>c.onclick=()=>{ shipDestFilter=c.dataset.sf; render(); });
+  area.querySelectorAll('.ship-row').forEach(row=>row.onclick=()=>{
+    const id = row.dataset.id;
+    if(isAdmin()) openEdit(id); else openShipModal(id);
+  });
+  wireShipBtns();
+}
+
 function render(){
   if(view==='logi'){ view='table'; $('#views').querySelectorAll('.view-tab').forEach(x=>x.classList.toggle('active',x.dataset.v==='table')); } // 물류 탭 제거: 잔여 상태 폴백
   buildSerial();
   renderSummary();
+  const sv = view==='shipments';
+  const mb = $('#matBar'); if(mb) mb.style.display = sv ? 'none' : '';
+  document.querySelectorAll('.chip[data-f]').forEach(c=>c.style.display = sv ? 'none' : '');
+  const ab = $('#archBtn'); if(ab) ab.style.display = sv ? 'none' : '';
+  const sr = $('#sorts'); if(sr) sr.style.display = sv ? 'none' : '';
+  if(sv){ renderShipments(); return; }
   const rows = visible();
   if(view==='table') renderTable(rows);
   else if(view==='board') renderBoard(rows);
@@ -2049,6 +2340,7 @@ function openAdd(){
   setPrioPicker(0);
   setDestPicker('');
   $('#delBtn').style.visibility='hidden';
+  $('#editShipBtn').style.display='none';
   $('#overlay').classList.add('show');
 }
 function openEdit(id){
@@ -2067,6 +2359,7 @@ function openEdit(id){
   setPrioPicker(prioOf(r));
   setDestPicker(destOf(r));
   $('#delBtn').style.visibility='visible';
+  $('#editShipBtn').style.display='inline-flex';
   $('#overlay').classList.add('show');
 }
 function closeModal(){ $('#overlay').classList.remove('show'); }
@@ -2081,7 +2374,7 @@ function save(){
       if(!prev || prev.stage!==pickStage) hist[pickStage] = nowStamp();   // 새 등록 또는 단계 변경 시각 기록
       const prevMat = prev ? splitWork(prev.work).mat : '';
       return joinWork($('#f_work').value.trim(), $('#f_atts').value, pickPrio, hist,
-        {dest:pickDest, lg: prev ? logiOf(prev) : {}, mat: prevMat});   // 물류 체크·자재 써머리는 모달에서 유지
+        {dest:pickDest, lg: prev ? logiOf(prev) : {}, ship: prev ? shipmentsOf(prev) : [], mat: prevMat});   // 물류 체크·출고 이력·자재 써머리는 모달에서 유지
     })(),
     material:$('#f_material').value.trim(),
     docs:normDocs($('#f_docs').value),
@@ -2114,6 +2407,92 @@ function del(){
     if(USE_SHEETS) sheetPost('delete', {id:editId});
     DATA=DATA.filter(x=>String(x.id)!==String(editId)); closeModal(); render();
   }
+}
+
+/* ── 출고 기록 모달 (보기 모드에서도 기록 가능 · 이력 삭제는 관리자 모드에서만) ── */
+let shipId = null, shipPickDest = '1공장', shipPickQty = 'full';
+function closeShipModal(){ $('#shipOverlay').classList.remove('show'); shipId = null; }
+function normShipTime(v){
+  v = String(v||'').trim().replace('T',' ');
+  const m = v.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+  if(!m) return '';
+  return `${m[1]}-${pad2(m[2])}-${pad2(m[3])} ${pad2(m[4])}:${m[5]}`;
+}
+function setShipQty(q){
+  shipPickQty = q==='partial' ? 'partial' : 'full';
+  document.querySelectorAll('#shipQtyBar .ship-pick').forEach(x=>x.classList.toggle('sel', x.dataset.q===shipPickQty));
+  $('#shipMemo').style.display = shipPickQty==='partial' ? '' : 'none';
+  $('#shipStageChk').checked = shipPickQty==='full';   // 전량 → 기본 ON · 일부 → 기본 OFF
+  if(shipPickQty==='partial') setTimeout(()=>$('#shipMemo').focus(), 30);
+}
+function openShipModal(id){
+  const r = DATA.find(x=>String(x.id)===String(id)); if(!r) return;
+  shipId = String(id);
+  const sn = SERIAL[String(id)] || '';
+  $('#shipTitle').innerHTML = `📦 출고 기록${sn?` <span style="font-size:15px;font-weight:600;color:var(--ink-soft)">#${esc(String(sn))}</span>`:''}`;
+  $('#shipTarget').innerHTML = `${sn?snChip(r):''}<span class="job">${jobHtml(r.job)}</span>${stBadge(r.stage)}${destChip(r)}`;
+  const d = destOf(r);
+  const custom = !!d && d!=='1공장' && d!=='5공장';
+  shipPickDest = custom ? '__custom' : (d || '1공장');   // 기존 착지 자동 선택
+  document.querySelectorAll('#shipDestBar .ship-pick').forEach(x=>x.classList.toggle('sel', x.dataset.d===shipPickDest));
+  const ci = $('#shipDestCustom');
+  ci.value = custom ? d : '';
+  ci.style.display = custom ? '' : 'none';
+  const recents = getRecentReceivers();
+  $('#shipRecent').innerHTML = recents.map(n=>`<button type="button" class="ship-rchip" data-by="${esc(n)}">${esc(n)}</button>`).join('');
+  $('#shipBy').value = '';
+  $('#shipMemo').value = '';
+  setShipQty('full');
+  $('#shipWhen').value = nowStamp();
+  renderShipHistList(r);
+  $('#shipOverlay').classList.add('show');
+  setTimeout(()=>{ if(!recents.length) $('#shipBy').focus(); }, 50);
+}
+function renderShipHistList(r){
+  const el = $('#shipHistList'); if(!el) return;
+  const list = shipmentsOf(r);
+  if(!list.length){ el.innerHTML = '<div class="ship-hist-empty">아직 출고 기록이 없습니다.</div>'; return; }
+  const rows = list.map((s,i)=>({s,i})).sort((a,b)=>shipTs(b.s.t)-shipTs(a.s.t));
+  el.innerHTML = rows.map(({s,i})=>`
+    <div class="ship-hrow">
+      <span class="ship-time">${esc(s.t)}</span>
+      <span class="dest-b" data-d="${esc(s.dest||'')}">${esc(s.dest||'—')}</span>
+      <span class="ship-by">${esc(s.by||'—')}</span>
+      <span class="ship-item">${s.qty==='partial'?`<span class="tag part">일부</span>${esc(s.memo||'')}`:'<span class="tag full">전량</span>'}</span>
+      ${isAdmin()?`<button type="button" class="ship-del" data-sdel="${i}" title="이 출고 기록 삭제">삭제</button>`:''}
+    </div>`).join('');
+  el.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{
+    if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='한 번 더 누르면 삭제'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent='삭제'; } },5000); return; }
+    deleteShipRecord(shipId, +b.dataset.sdel);
+  });
+}
+function deleteShipRecord(rid, idx){
+  const r = DATA.find(x=>String(x.id)===String(rid)); if(!r) return;
+  const m = metaOf(r.work);
+  if(!m.ship || !m.ship[idx]) return;
+  m.ship.splice(idx,1);
+  r.work = buildWork(m.prio, m.hist, m.rest, m).replace(/\n$/,'');
+  if(USE_SHEETS && !String(r.id).startsWith('tmp')) sheetPost('update', sheetObj(r));
+  render(); renderShipHistList(r);
+}
+function saveShipRecord(){
+  const r = DATA.find(x=>String(x.id)===String(shipId)); if(!r) return;
+  const dest = shipPickDest==='__custom' ? $('#shipDestCustom').value.trim() : shipPickDest;
+  if(!dest){ alert('어디서 가져갔는지 선택해 주세요.'); if(shipPickDest==='__custom') $('#shipDestCustom').focus(); return; }
+  const by = $('#shipBy').value.trim();
+  if(!by){ alert('수령자 이름을 입력해 주세요.'); $('#shipBy').focus(); return; }
+  const when = normShipTime($('#shipWhen').value);
+  if(!when){ alert('날짜는 YYYY-MM-DD HH:MM 형식으로 적어 주세요.'); $('#shipWhen').focus(); return; }
+  const memo = shipPickQty==='partial' ? $('#shipMemo').value.trim() : '';
+  if(shipPickQty==='partial' && !memo){ alert('일부 출고 내용을 짧게 적어 주세요. (예: 6T 5매)'); $('#shipMemo').focus(); return; }
+  const rec = {t:when, dest, by, qty:shipPickQty, memo};
+  const m = metaOf(r.work);
+  m.ship = (m.ship||[]).concat([rec]);
+  if($('#shipStageChk').checked && r.stage!=='ship'){ r.stage='ship'; m.hist.ship = nowStamp(); }
+  r.work = buildWork(m.prio, m.hist, m.rest, m).replace(/\n$/,'');
+  pushRecentReceiver(by);
+  if(USE_SHEETS && !String(r.id).startsWith('tmp')) sheetPost('update', sheetObj(r));
+  closeShipModal(); render();
 }
 
 /* ── 구글시트 통신 ── */
@@ -2181,6 +2560,7 @@ function applyRows(rows){
 async function autoRefresh(){
   if(!USE_SHEETS || PENDING>0 || document.hidden) return;
   if($('#overlay').classList.contains('show') || $('#ntOverlay').classList.contains('show')
+     || $('#shipOverlay').classList.contains('show')
      || document.getElementById('stagePop') || document.getElementById('lgMemo') || document.querySelector('.lg-viewer')) return;
   if(area.querySelector('.wk-text.open')) return;   // 펼쳐 읽는 중
   const rows = await sheetGet(); if(!rows) return;
@@ -2258,6 +2638,33 @@ $('#ntOverlay').onclick=e=>{ if(e.target===$('#ntOverlay')) closeNotice(); };
 $('#cancelBtn').onclick=closeModal;
 $('#saveBtn').onclick=save;
 $('#delBtn').onclick=del;
+/* ── 출고 기록 모달 wiring ── */
+$('#shipCloseX').onclick=closeShipModal;
+$('#shipCancelBtn').onclick=closeShipModal;
+$('#shipSaveBtn').onclick=saveShipRecord;
+$('#shipOverlay').onclick=e=>{ if(e.target===$('#shipOverlay')) closeShipModal(); };
+$('#shipDestBar').onclick=e=>{
+  const b = e.target.closest('[data-d]'); if(!b) return;
+  shipPickDest = b.dataset.d;
+  document.querySelectorAll('#shipDestBar .ship-pick').forEach(x=>x.classList.toggle('sel', x===b));
+  const ci = $('#shipDestCustom');
+  if(shipPickDest==='__custom'){ ci.style.display=''; setTimeout(()=>ci.focus(),30); }
+  else ci.style.display='none';
+};
+$('#shipQtyBar').onclick=e=>{
+  const b = e.target.closest('[data-q]'); if(!b) return;
+  setShipQty(b.dataset.q);
+};
+$('#shipRecent').onclick=e=>{
+  const b = e.target.closest('[data-by]'); if(!b) return;
+  $('#shipBy').value = b.dataset.by;
+  $('#shipRecent').querySelectorAll('.ship-rchip').forEach(x=>x.classList.toggle('on', x===b));
+};
+$('#shipBy').oninput=()=>{
+  const v = $('#shipBy').value.trim();
+  $('#shipRecent').querySelectorAll('.ship-rchip').forEach(x=>x.classList.toggle('on', x.dataset.by===v));
+};
+$('#editShipBtn').onclick=()=>{ if(!editId) return; const id=editId; closeModal(); openShipModal(id); };
 $('#exportBtn').onclick=exportSnapshot;
 $('#overlay').onclick=e=>{ if(e.target===$('#overlay')) closeModal(); };
 document.querySelectorAll('.stage-pick').forEach(p=>p.onclick=()=>setStagePicker(p.dataset.s));
@@ -2284,7 +2691,7 @@ $('#themeBtn').onclick=()=>{
   const saved = localStorage.getItem('wf-theme');
   if(saved){ document.documentElement.dataset.theme=saved; $('#themeBtn').textContent=saved==='light'?'◑':'◐'; }
 })();
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); closeNotice(); closeStagePop(); closeDrawing(); closeMemo(); closeMatPopover(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); closeNotice(); closeStagePop(); closeDrawing(); closeMemo(); closeMatPopover(); closeShipModal(); } });
 window.addEventListener('resize', closeMatPopover);
 
 /* ── 초기 로딩 ── */
